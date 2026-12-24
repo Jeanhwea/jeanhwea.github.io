@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GameHoope 工作室 · 独立游戏工作室</title>
+  <meta name="description" content="GameHoope 是一家专注于休闲益智游戏的独立工作室。认识我们的戴胜鸟，看看藏在它翅膀里的游戏手柄。">
+  <meta name="theme-color" content="#9de9f1">
+  <link rel="canonical" href="https://jeanhwea.github.io/apps/gamehoope/">
+  <link rel="icon" type="image/png" href="./gamehoope.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GameHoope Studio">
+  <meta property="og:title" content="GameHoope 工作室">
+  <meta property="og:description" content="轻松上手，越玩越有趣。">
+  <meta property="og:url" content="https://jeanhwea.github.io/apps/gamehoope/">
+  <meta property="og:image" content="https://jeanhwea.github.io/apps/gamehoope/gamehoope.png">
+  <meta property="og:image:alt" content="橙色戴胜鸟，青绿的翅膀上藏着一只游戏手柄">
+  <style>
+    :root { --ink:#092c46; --paper:#fff9e8; --sun:#ffda51; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:#08766d; font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif; }
+    button { font:inherit; font-weight:800; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+    button:focus-visible { outline:3px solid #c64513; outline-offset:5px; }
+    svg,img { display:block; }
+    h1,h2,p { margin:0; }
+    body [hidden],html[lang="en"] [lang="zh-CN"],html[lang="zh-CN"] [lang="en"] { display:none; }
+    .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+    .sky {
+      position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column;
+      min-height:100vh; min-height:100svh;
+      background:linear-gradient(170deg,#96e3ed 0%,#b7f2f4 42%,#e2f9eb 72%,#fff4c6 100%);
+    }
+    .wrap { width:min(85%,1440px); margin-inline:auto; }
+    header { z-index:2; display:flex; align-items:center; justify-content:space-between; padding-top:clamp(24px,4.8vh,52px); }
+    .studio { display:flex; align-items:center; gap:13px; font-weight:800; font-size:17px; letter-spacing:.12em; }
+    .studio svg { width:54px; transform:rotate(-9deg); }
+    .studio [lang="en"] { font-size:15px; font-weight:900; letter-spacing:.05em; }
+    .locale { display:flex; padding:3px; border-radius:30px; border:2px solid var(--ink); background:var(--paper); box-shadow:0 3px var(--ink); }
+    .locale button { min-width:54px; min-height:32px; border:0; border-radius:22px; background:transparent; font-size:14px; }
+    .locale [aria-pressed="true"] { background:var(--ink); color:white; }
+    .locale [aria-pressed="false"]:hover { background:#ffe697; }
+    main { flex:1; position:relative; display:grid; grid-template-columns:52% 48%; align-items:center; margin-block:clamp(32px,5vh,76px) clamp(100px,15vh,185px); }
+    .intro { position:relative; z-index:1; }
+    .type { width:100%; overflow:visible; transform:rotate(-3deg); margin-left:-1%; }
+    .strap { margin:clamp(22px,2.5vw,38px) 0 15px; font-size:clamp(24px,2.64vw,40px); font-weight:800; letter-spacing:.035em; line-height:1.42; -webkit-text-stroke:.018em; }
+    .strap:lang(en) { font-size:clamp(20px,2.35vw,38px); letter-spacing:-.018em; -webkit-text-stroke:0; }
+    .quote { white-space:nowrap; }
+    .strap em { font-style:normal; position:relative; white-space:nowrap; }
+    .strap em::after { content:""; position:absolute; left:-1%; right:-1%; bottom:.04em; height:.32em; border-radius:60% 30% 50% 20%; background:var(--sun); z-index:-1; transform:rotate(-1.6deg); }
+    .copy { max-width:28em; width:93%; color:#194661; font-size:clamp(16px,1.32vw,20px); line-height:1.95; text-wrap:pretty; font-weight:450; }
+    .copy [lang="en"] { display:block; line-height:1.65; }
+    .meet { display:inline-flex; align-items:center; gap:13px; margin-top:clamp(24px,3.5vh,40px); padding:13px 24px;
+      background:var(--sun); border:3px solid var(--ink); border-radius:38px; box-shadow:inset 0 4px #ffef95,0 5px var(--ink); font-size:17px; line-height:1.6; transition:transform .18s,box-shadow .18s; }
+    .meet svg { width:23px; }
+    .meet:hover { transform:translateY(-3px); box-shadow:inset 0 4px #ffef95,0 8px var(--ink); }
+    .meet:active { transform:translateY(3px); box-shadow:0 2px var(--ink); }
+    .portrait { position:relative; aspect-ratio:1; width:min(100%,68vh); margin-left:4%; justify-self:center; }
+    .portrait .scene { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+    .bird { position:absolute; width:88%; left:7%; top:4%; filter:drop-shadow(1px 10px 0 #0e3e5426); transform:rotate(3deg); }
+    .bird img { width:100%; height:auto; }
+    .meadow { pointer-events:none; position:absolute; bottom:-1px; z-index:-1; width:100%; height:clamp(175px, min(22vw,27.5vh),438px); }
+    footer { position:absolute; bottom:0; width:100%; text-align:center; padding:0 12px clamp(12px,2.05vh,27px); font-size:13px; font-weight:600; color:#fff9de; letter-spacing:.05em; }
+    dialog { width:min(420px,90vw); max-height:90svh; padding:32px 34px 36px; color:var(--ink); background:var(--paper); border:3px solid var(--ink); border-radius:34px; box-shadow:0 8px var(--ink); }
+    dialog::backdrop { background:rgb(4 34 55 / .55); }
+    dialog img { width:min(170px,28vh); height:auto; margin:auto; }
+    dialog h2 { margin:16px 0; text-align:center; font-size:25px; font-weight:900; }
+    dialog p { font-size:16px; line-height:1.85; }
+    dialog form { margin:0; position:absolute; top:14px; right:14px; }
+    .close { width:42px; height:42px; display:grid; place-items:center; padding:0; background:var(--sun); border:2px solid var(--ink); border-radius:50%; }
+    .close svg { width:18px; }
+    @media (min-width:801px) and (max-height:760px) {
+      .wrap { width:min(86%,1150px); }
+      main { margin-block:22px 105px; }
+      .portrait { width:min(100%,66vh); justify-self:center; }
+      .strap { margin-block:22px 12px; }
+      .copy { font-size:17px; }
+    }
+    @media (min-width:801px) and (max-height:620px) {
+      .meadow { height:134px; }
+      main { margin-bottom:128px; }
+      .copy { line-height:1.7; }
+    }
+    @media (max-width:800px), (max-aspect-ratio: 10/11) {
+      header { padding-top:24px; }
+      .wrap { width:87%; }
+      .studio { gap:9px; font-size:14px; }
+      .studio svg { width:44px; }
+      .studio [lang="en"] { font-size:12px; }
+      .locale { padding:2px; box-shadow:0 2px var(--ink); }
+      .locale button { min-width:45px; min-height:30px; font-size:13px; }
+      main { display:flex; flex-direction:column-reverse; justify-content:center; margin-block:24px 132px; }
+      .intro { text-align:center; width:min(100%,525px); }
+      .portrait { width:min(78%,370px,37svh); margin:0 0 4px; }
+      .type { width:98%; margin:auto; }
+      .strap { margin:19px 0 10px; font-size:clamp(21px,5.7vw,30px); }
+      .copy { font-size:16px; width:100%; line-height:1.85; text-wrap:balance; margin-inline:auto; }
+      .meet { margin-top:21px; font-size:16px; padding:11px 20px; border-width:2.5px; }
+      .meadow { height:clamp(103px,22vw,158px); bottom:11px; }
+      .meadow .middle,.meadow .near-text { display:none; }
+      .sky::after { content:""; position:absolute; z-index:-1; inset:auto 0 0; height:12px; background:#08766d; }
+      .strap:lang(en) { font-size:clamp(21px,4.1vw,29px); }
+      .strap:lang(en) em { display:table; margin-inline:auto; }
+      footer { padding-bottom:14px; font-size:12px; }
+    }
+    @media (max-width:360px) {
+      .studio { letter-spacing:.02em; gap:5px; }
+      .studio [lang="en"] { font-size:11px; letter-spacing:.015em; }
+      .studio svg { width:35px; }
+      .copy { font-size:15px; }
+      dialog { padding:24px 20px; }
+    }
+    @media (prefers-reduced-motion:reduce) { .meet { transition:none; } }
+    @media (prefers-reduced-motion:no-preference) {
+      .bird { animation:soar 4.2s ease-in-out; }
+      @keyframes soar { 0%,100% { transform:translateY(0) rotate(3deg); } 50% { transform:translateY(-2.6%) rotate(1deg); } }
+      dialog[open] { animation:appear .22s ease-out; }
+      @keyframes appear { from { opacity:0; transform:translateY(10px) scale(.95); } }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky">
+    <header class="wrap">
+      <div class="studio">
+        <svg viewBox="0 0 64 48" aria-hidden="true" fill="none" stroke="#092c46" stroke-width="3.5" stroke-linejoin="round">
+          <path fill="#092c46" d="M5 37C7 20 9 7 20 7Q32 10 44 7C55 6 58 21 60 36C61 48 51 47 44 36H20C13 47 3 46 5 37Z"/>
+          <path fill="#13bcb1" d="M4 33C6 17 9 4 20 4Q32 7 44 4C55 3 58 18 60 33C61 45 51 44 44 33H20C13 44 2 43 4 33Z"/>
+          <path fill="#fff9e8" stroke-width="2.3" d="M17 12H23V18H29V24H23V30H17V24H11V18H17Z"/>
+          <g fill="#ffda51" stroke-width="2.2"><circle cx="40" cy="24" r="3.8"/><circle cx="49" cy="16" r="3.8"/></g>
+        </svg>
+        <span lang="zh-CN">独立游戏工作室</span><span lang="en">INDIE GAME STUDIO</span>
+      </div>
+      <div class="locale" role="group" aria-label="语言 / Language" hidden>
+        <button type="button" data-lang="zh-CN" aria-pressed="true">中文</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <h1>
+          <span class="sr"><span lang="zh-CN">GameHoope 工作室</span><span lang="en">GameHoope Studio</span></span>
+          <svg class="type" viewBox="-7 -2 693 140" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <g id="game">
+                <path d="M69 26C53 9 22 17 16 45C9 78 34 104 73 83V56H51"/>
+                <path d="M142 65A22 24 0 1 1 98 65A22 24 0 1 1 142 65M143 42V89"/>
+                <path d="M170 89V41M170 63Q170 40 188 40Q205 40 205 60V89M205 62Q206 40 223 40Q240 40 240 61V89"/>
+                <path d="M303 86C283 100 263 87 263 66C263 34 305 29 306 60L266 66"/>
+              </g>
+              <g id="hoope">
+                <path d="M333 21V89M385 19V87M334 55L385 52"/>
+                <ellipse cx="431" cy="65" rx="22" ry="24"/>
+                <ellipse cx="497" cy="65" rx="22" ry="24"/>
+                <path d="M543 44V112M544 65A22 24 0 1 1 588 65A22 24 0 1 1 544 65"/>
+                <path d="M653 86C634 100 611 87 611 66C611 34 654 29 654 60L614 66"/>
+              </g>
+              <g id="name"><use href="#game"/><use href="#hoope"/></g>
+            </defs>
+            <use href="#name" transform="translate(0 6)" stroke="#092c46" stroke-width="31"/>
+            <use href="#name" stroke="#fff9e8" stroke-width="33"/>
+            <use href="#name" stroke="#092c46" stroke-width="18"/>
+            <use href="#hoope" stroke="#092c46" stroke-width="22"/>
+            <use href="#hoope" stroke="#ff7629" stroke-width="16"/>
+          </svg>
+        </h1>
+        <p class="strap"><span lang="zh-CN">轻松上手，<em>越玩越有趣。</em></span><span lang="en">Easy to pick up. <em>Fun to figure out.</em></span></p>
+        <p class="copy">
+          <span lang="zh-CN">我们是 GameHoope 工作室，专注于休闲益智游戏。我们喜欢在简单的规则里藏一点巧思，等你换个思路试一试，<span class="quote">笑着说出那句「原来还能这样玩！」</span></span>
+          <span lang="en">We’re GameHoope, an indie studio making casual puzzle games. We love finding surprises in simple rules, especially the moment you try something new and think, “Wait, that works too!”</span>
+        </p>
+        <button class="meet" type="button" id="meet" aria-haspopup="dialog" aria-controls="story" hidden>
+          <span lang="zh-CN">认识戴胜鸟</span><span lang="en">Meet our hoopoe</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M3 12H21M14 5L21 12L14 19"/>
+          </svg>
+        </button>
+      </div>
+      <div class="portrait">
+        <svg class="scene" viewBox="0 0 580 580" aria-hidden="true">
+          <defs>
+            <linearGradient id="sun" x2="0" y2="1">
+              <stop stop-color="#ffdf6f"/><stop offset="1" stop-color="#fff1b0"/>
+            </linearGradient>
+            <g id="flash" stroke="#092c46" stroke-width="3.8" stroke-linejoin="round">
+              <path d="M0 -25Q4 -4 21 0Q4 4 0 25Q-4 4 -21 0Q-4 -4 0 -25Z"/>
+            </g>
+            <path id="cloud" d="M0 48C-12 48 -12 28 5 26Q6 9 27 14C34 -9 70 -10 77 14Q101 5 106 28C126 25 130 48 115 48Z"/>
+          </defs>
+          <circle cx="301" cy="291" r="236" fill="url(#sun)"/>
+          <g fill="#fffef3">
+            <use href="#cloud" transform="translate(428 130) scale(1.5)"/>
+            <use href="#cloud" transform="translate(-29 227) scale(1.15)"/>
+            <use href="#cloud" transform="translate(343 415) scale(1.9)"/>
+          </g>
+          <path d="M-420 622C-315 524 -192 593 -105 517C-24 445 -104 389 -118 452S-4 569 146 435" fill="none" stroke="#286076" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 15"/>
+          <g fill="#ffcb34">
+            <use href="#flash" transform="translate(46 137) rotate(12) scale(.93)"/>
+            <use href="#flash" transform="translate(468 61) rotate(10) scale(1.17)"/>
+            <use href="#flash" transform="translate(518 407) rotate(-7) scale(.86)"/>
+          </g>
+          <g fill="#fff9e8">
+            <use href="#flash" transform="translate(491 106) rotate(15) scale(.51)"/>
+            <use href="#flash" transform="translate(91 98) rotate(-10) scale(.5)"/>
+            <use href="#flash" transform="translate(495 455) rotate(-7) scale(.55)"/>
+          </g>
+          <g fill="none" stroke="#092c46" stroke-linecap="round" stroke-width="7">
+            <path d="M59 308L8 324M77 328L50 343"/>
+          </g>
+        </svg>
+        <div class="bird"><img src="./gamehoope.png" alt="橙色的戴胜鸟张开手柄形状的翅膀，正向前飞" width="1254" height="1254" fetchpriority="high"></div>
+      </div>
+    </main>
+    <svg class="meadow" aria-hidden="true" viewBox="0 0 1440 285" preserveAspectRatio="none">
+      <defs>
+        <g id="poplar">
+          <path d="M-29 -16C-46 -44 -29 -116 0 -116C31 -116 47 -42 29 -16Q1 13 -29 -16" fill="currentColor"/>
+          <path d="M-14 -85Q-4 -114 9 -98" stroke="#fffac4" opacity=".45" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <path d="M0 16V-65M0 -27L15 -43M0 -41L-11 -51" fill="none" stroke="#126b66" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <g id="tuft" fill="currentColor">
+          <path d="M-2 1Q-23 -16 -15 -17Q-8 -17 -2 -7Q1 -31 8 -26Q12 -22 4 -5Q22 -16 20 -9Q17 -3 1 1"/>
+        </g>
+        <g id="daisy">
+          <g fill="#fff9e8">
+            <circle cy="-8" r="6"/><circle cx="8" cy="-2" r="6"/><circle cx="-8" cy="-2" r="6"/><circle cx="-5" cy="7" r="6"/><circle cx="5" cy="7" r="6"/>
+          </g>
+          <circle r="5.3" fill="#ffc331"/>
+        </g>
+      </defs>
+      <!-- Cloud banks, distant hills and the near meadow. -->
+      <path d="M0 41Q48 30 77 71Q132 57 163 116Q221 95 262 161Q420 100 571 167Q678 106 749 139Q821 61 925 126Q1124 37 1224 109Q1242 71 1305 76Q1348 5 1440 21V285H0Z" fill="#fffef2"/>
+      <path d="M0 120Q138 92 264 155Q415 91 619 175Q852 91 1016 152Q1211 63 1440 90V285H0Z" fill="#9cded1"/>
+      <path d="M0 76Q129 50 319 156Q590 257 787 169T1133 147T1440 62V285H0Z" fill="#60c9bc"/>
+      <g color="#40b796">
+        <use href="#poplar" transform="translate(260 156) scale(.68)"/>
+        <use href="#poplar" transform="translate(222 159) scale(.49)"/>
+        <use href="#poplar" transform="translate(1151 147) scale(.51)"/>
+        <use href="#poplar" transform="translate(1185 145) scale(.71)"/>
+      </g>
+      <path d="M0 101C202 93 292 130 469 185C720 258 1051 59 1440 129V285H0Z" fill="#b8e572"/>
+      <path d="M0 151C338 87 580 185 771 207Q1073 239 1440 104V285H0Z" fill="#77d596"/>
+      <g color="#169c81">
+        <use href="#poplar" transform="translate(46 158) scale(1.15)"/>
+        <use href="#poplar" transform="translate(111 168) scale(.85)"/>
+        <use href="#poplar" transform="translate(1298 142) scale(.8)"/>
+        <use href="#poplar" transform="translate(1360 131) scale(1.11)"/>
+      </g>
+      <path d="M0 136C206 181 388 247 669 209S1224 211 1440 91V285H0Z" fill="#32bb95"/>
+      <path d="M0 159C230 192 416 231 659 223C941 214 1087 241 1440 126V285H0Z" fill="#0a8979"/>
+      <path d="M0 180Q141 159 333 209T724 224Q1192 225 1440 164V285H0Z" fill="#08766d"/>
+      <g color="#08766d">
+        <use href="#tuft" transform="translate(191 179)"/>
+        <use href="#tuft" transform="translate(460 222) scale(.65)"/>
+        <use href="#tuft" transform="translate(1047 211) scale(.6)"/>
+        <use href="#tuft" transform="translate(1331 174) scale(.92)"/>
+      </g>
+      <g color="#4dcda2">
+        <use href="#tuft" transform="translate(119 226)"/>
+        <use href="#tuft" transform="translate(304 243) scale(.6)"/>
+        <use class="near-text" href="#tuft" transform="translate(411 263) scale(.7)"/>
+        <use class="near-text" href="#tuft" transform="translate(1107 264) scale(.6)"/>
+        <use href="#tuft" transform="translate(1289 222) scale(.8)"/>
+        <use href="#tuft" transform="translate(1400 240)"/>
+      </g>
+      <use href="#daisy" transform="translate(63 241) scale(1.1)"/>
+      <use href="#daisy" transform="translate(223 205) rotate(-14) scale(.8)"/>
+      <use href="#daisy" transform="translate(255 235) rotate(17) scale(.55)"/>
+      <use class="middle" href="#daisy" transform="translate(525 252) rotate(7) scale(.6)"/>
+      <use class="middle" href="#daisy" transform="translate(944 248) rotate(-18) scale(.55)"/>
+      <use href="#daisy" transform="translate(1207 223) rotate(17) scale(.87)"/>
+      <use href="#daisy" transform="translate(1350 253) rotate(-14) scale(1.23)"/>
+      <g fill="#ffdc56"><circle cx="90" cy="202" r="5"/><circle cx="347" cy="235" r="4"/><circle cx="363" cy="227" r="3"/><circle class="near-text" cx="988" cy="260" r="4"/><circle cx="1244" cy="248" r="6"/><circle cx="1257" cy="237" r="3"/></g>
+    </svg>
+    <footer>© 2026 GameHoope Studio</footer>
+  </div>
+  <dialog id="story" aria-labelledby="bird-title">
+    <form method="dialog">
+      <button class="close" aria-label="关闭 / Close" autofocus>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 4L16 16M16 4L4 16"/></svg>
+      </button>
+    </form>
+    <img src="./gamehoope.png" width="1254" height="1254" alt="">
+    <h2 id="bird-title"><span lang="zh-CN">翅膀里藏着什么？</span><span lang="en">Look at that wing!</span></h2>
+    <p lang="zh-CN">橙色羽冠，细长的喙，这是 GameHoope 的戴胜鸟。再看看它的翅膀，左边是十字方向键，右边是两颗黄色按钮，合起来正好是一只游戏手柄。</p>
+    <p lang="en">An orange crest and a long, slender beak. That’s our hoopoe! Look closer at its wing. There’s a D-pad on the left and two yellow buttons on the right. Together they make a game controller.</p>
+  </dialog>
+  <script>
+    const language = document.querySelector('.locale');
+    const story = document.getElementById('story');
+    const meet = document.getElementById('meet');
+    const bird = document.querySelector('.bird img');
+    const titleZh = document.title;
+    const altZh = bird.alt;
+    language.hidden = false;
+    language.addEventListener('click', event => {
+      const lang = event.target.dataset.lang;
+      if (!lang) return;
+      document.documentElement.lang = lang;
+      document.title = lang === 'en' ? 'GameHoope Studio · Indie Games' : titleZh;
+      bird.alt = lang === 'en' ? 'An orange hoopoe in flight with a game controller for a wing' : altZh;
+      for (const button of language.children) {
+        button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
+      }
+    });
+    if (typeof story.showModal === 'function') {
+      meet.hidden = false;
+      meet.addEventListener('click', () => story.showModal());
+      story.addEventListener('click', event => {
+        if (event.target !== story) return;
+        const bounds = story.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) story.close();
+      });
+    }
+  </script>
+</body>
+</html>
